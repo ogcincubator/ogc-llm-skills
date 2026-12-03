@@ -66,8 +66,8 @@ Schema:
 |-------|-------------|
 | `dateOfLastChange` | ISO 8601 date of last change. Auto-detected from git; falls back to `dateTimeAddition`. |
 | `tags` | Array of free-text strings for categorization. |
-| `group` | Short string to visually group related blocks in the register viewer. |
-| `highlighted` | Boolean — marks this block as featured on the register homepage. |
+| `group` | Short string to visually group related blocks in the register viewer. The viewer uses it for its side bar sections and as a list filter. |
+| `highlighted` | Boolean — marks this block as featured in the register. The viewer lists featured blocks in its side bar and marks them in the bblocks list; if a register has none, its side bar lists all blocks. |
 | `sources` | Array of `{ title, link }` objects listing specs or papers this block is based on. |
 | `link` | Single URL to external documentation. |
 | `links` | Array of `{ title, href, rel?, notes? }` objects for richer link sets. |
