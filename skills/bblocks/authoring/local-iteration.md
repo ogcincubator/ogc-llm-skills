@@ -44,7 +44,7 @@ docker run -it --pull=always --rm --workdir /workspace \
 | `--clean` | `false` | Delete output directories before running. **Silently ignored when `--filter` or `--steps` is used** (see below) |
 | `--filter` | (none) | Process only one block — by identifier (e.g. `ogc.geo.features.feature`) or by path to its `bblock.json`. Forces `--clean` to `false` |
 | `--steps` | (all steps) | Comma-separated subset of steps to run. Forces `--clean` to `false` |
-| `--fail-on-error` | `true` | Exit non-zero if any error is encountered. Set to `false` to continue past errors |
+| `--fail-on-error` | `true` | Abort with a non-zero exit code on processing errors (e.g. a schema that cannot be annotated, a failing build hook). Set to `false` to continue past them. **Failed validations are not processing errors**: the run still succeeds, so check `build-local/tests/report.json` |
 | `--skip-permissions` | `false` | Skip interactive permission prompts for transforms and plugins. Set to `true` for non-interactive (agent or CI) runs |
 | `--log-level` | `INFO` | Logging verbosity: `DEBUG`, `INFO`, `WARNING`, `ERROR` |
 | `--log-file` | (none) | Write log output to a file in addition to stdout |

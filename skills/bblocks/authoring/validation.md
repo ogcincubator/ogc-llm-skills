@@ -37,7 +37,7 @@ docker run -it --pull=always --rm --workdir /workspace \
 | `--clean true` | Delete old `build/` before running |
 | `--log-level DEBUG` | Verbose output: annotation steps, uplift, SHACL evaluation |
 | `--filter <id-or-path>` | Process only one block (by identifier or path to `bblock.json`) |
-| `--fail-on-error false` | Continue past errors instead of aborting (omit in CI) |
+| `--fail-on-error false` | Continue past processing errors instead of aborting (omit in CI). Failed validations never abort the run or change its exit code, with either value: check the test report |
 | `--steps <list>` | Comma-separated subset of steps: `annotate,jsonld,tests,transforms,doc,register` |
 | `--skip-permissions true` | Skip interactive prompts for transforms/plugins (required for agent or CI runs) |
 
